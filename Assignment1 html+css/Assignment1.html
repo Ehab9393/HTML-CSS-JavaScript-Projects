@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>DPIT128: Assignment 1</title>
+    <style>
+        /* BEGIN: Template CSS (DO NOT ALTER/REMOVE) ----------- */
+
+        body {
+            background-color: #ededed;
+            text-align: center;
+        }
+
+        div {
+            background-color: #f8f8f8;
+            border: 1px dotted #808080;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: left;
+            width: 410px;
+        }
+
+        /* END: Template CSS (DO NOT ALTER/REMOVE) ------------- */
+
+        /* INSERT INTERNAL CSS HERE */
+        /* Task 1 CSS */
+        /* ID selector for the image border-radius */
+        #styledImage {
+            /* Border radius set to 10px for top corners and 50px for bottom corners */
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+        }
+
+        /* Task 2 CSS*/
+        /* Change cursor to crosshair when hovering over the video */
+        video:hover {
+            cursor: crosshair;
+        }
+
+        /* Adds a shadow effect around elements with the 'shadow' class */
+        .shadow {
+            box-shadow: 10px 10px 10px #808080;
+        }
+
+        /* Task 3 CSS */
+        /*using class selector for list-style ,font size, font type */
+        .subject-list {
+            font-family: Arial;
+            font-size: 15px;
+        }
+
+        /*  Task 5 CSS */
+        /* Styles for definition terms (dt) in the list */
+        dt {
+            font-weight: bold;
+            /* Makes the term text bold */
+            text-shadow: 2px 2px 2px #bfbfbf;
+            /* Adds a light grey shadow to the text */
+        }
+
+        /* Task 6 CSS */
+        /* Styling for table */
+        table {
+            margin: 0 auto;
+            border-collapse: collapse;
+
+        }
+
+        td,
+        th {
+            border: 1px solid #808080;
+            padding: 8px;
+            text-align: center;
+        }
+
+        /* Font styling for exam table */
+        .font-type {
+            font-family: Calibri, sans-serif;
+            font-size: 16px;
+        }
+
+        /* Align subject names to the left */
+        .subject-name {
+            text-align: left;
+        }
+
+        /* Width and alignment for subject codes */
+        .subject-code {
+            width: 25%;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>DPIT128: Assignment 1</h1>
+    <h2>Ihab AL-NASHEEI (8867197)</h2>
+    <h3>Date Due: 08/11/2024</h3>
+    <hr>
+    <p style="font-weight: bold;">
+        I have viewed the College&apos;s policy regarding Academic Integrity as provided at the following URL:<br>
+        <a href="https://www.uowcollege.edu.au/site-assets/uow-college-australia/documents/policies-and-procedures/16-02-2023-Academic-Integrity-and-Student-Conduct-Policy.pdf"
+            target="_blank">
+            https://www.uowcollege.edu.au/site-assets/uow-college-australia/documents/policies-and-procedures/16-02-2023-Academic-Integrity-and-Student-Conduct-Policy.pdf
+        </a>
+    </p>
+    <hr>
+    <h2>Task 1</h2>
+
+    <!-- BEGIN: Task 1 Solution -->
+    <!-- Image with an absolute URL source, inline width, and inline border style -->
+    <img id="styledImage" src="https://mywebspace.net.au/UOWC128/assignment_1/images/task_1.png"
+        alt="University of Wollongong logo" style="width: 200px; border: 2px solid #ff0000;" />
+
+    <!-- END: Task 1 Solution -->
+
+    <h2>Task 2</h2>
+
+    <!-- BEGIN: Task 2 Solution -->
+
+    <!-- Video element with shadow effect, autoplay, and looping enabled -->
+    <video class="shadow" src="https://mywebspace.net.au/UOWC128/assignment_1/videos/task_2.mp4" style="width: 400px;"
+        controls loop>
+    </video>
+
+    <!-- END: Task 2 Solution -->
+
+    <h2>Task 3</h2>
+
+    <div>
+
+        <!-- BEGIN: Task 3 Solution -->
+
+        <!-- unordered list with  class selector and nested list -->
+
+        <ul class="subject-list" style="list-style-type: square;">
+            <li>
+                Introduction to Web Technology
+                <ul>
+                    <li>HTML &amp; CSS</li> <!-- listing the items-->
+                    <li>HTML Forms</li>
+                    <li>XML, DTD, XSD, XSLT</li>
+                    <li>JavaScript</li>
+                    <li>AJAX &amp; JSON</li>
+                </ul>
+            </li>
+            <li>Network and Communications</li>
+            <li>Object Oriented Design and Programming</li>
+            <li>Data Management and Security</li>
+            <li>System Analysis</li>
+            <li>Problem Solving</li>
+            <li>Programming Fundamentals</li>
+        </ul>
+
+        <!-- END: Task 3 Solution -->
+
+    </div>
+
+    <h2>Task 4</h2>
+
+    <div>
+
+        <!-- BEGIN: Task 4 Solution -->
+
+        <!-- Main ordered list -->
+        <ol>
+            <li>Introduction to Web Technology</li>
+            <li>Network and Communications</li>
+            <li>Object Oriented Design and Programming</li>
+            <li>Data Management and Security</li>
+            <li>System Analysis</li>
+            <li>Problem Solving</li>
+            <!-- Main list item with a nested ordered list -->
+            <li>
+                Programming Fundamentals
+                <!-- Nested ordered list with custom styling -->
+                <ol class="skill-list" style=" list-style: lower-alpha; font-style: italic;">
+                    <li>Inputs &amp; Outputs</li>
+                    <!-- &amp; represents an ampersand (&) symbol -->
+                    <li>Programming Control Structures</li>
+                    <li>Working with Methods</li>
+                    <li>Working with Classes</li>
+                    <li>Instantiating &amp; Messaging Objects</li>
+                </ol>
+            </li>
+        </ol>
+
+        <!-- END: Task 4 Solution -->
+
+    </div>
+
+    <h2>Task 5</h2>
+
+    <div>
+
+        <!-- BEGIN: Task 5 Solution -->
+
+        <!-- Definition list (dl) containing terms (dt) and descriptions (dd) -->
+        <dl style="color: #2361b7; margin-left: 25px;">
+            <!-- Inline style sets text color and left margin for the list -->
+            <dt>HTML</dt> <!-- Definition term for "HTML" -->
+            <dd>HyperText Markup Language</dd> <!-- Definition description for HTML -->
+
+            <dt>CSS</dt> <!-- Definition term for "CSS" -->
+            <dd>Cascading Style Sheets</dd> <!-- Definition description for CSS -->
+            <dt>XML</dt> <!-- Definition term for "XML" -->
+            <dd>eXtensible Markup Language</dd> <!-- Definition description for XML -->
+            <dt>DTD</dt> <!-- Definition term for "DTD" -->
+            <dd>Document Type Definition</dd> <!-- Definition description for DTD -->
+
+            <dt>XSD</dt> <!-- Definition term for "XSD" -->
+            <dd>Xml Schema Definition</dd> <!-- Definition description for XSD -->
+
+            <dt>XSLT</dt> <!-- Definition term for "XSLT" -->
+            <dd>eXtensible Stylesheet Language Transformations</dd> <!-- Definition description for XSLT -->
+
+            <dt>AJAX</dt> <!-- Definition term for "AJAX" -->
+            <dd>Asynchronous JavaScript And Xml</dd> <!-- Definition description for AJAX -->
+
+            <dt>JSON</dt> <!-- Definition term for "JSON" -->
+            <dd>JavaScript Object Notation</dd> <!-- Definition description for JSON -->
+        </dl>
+
+        <!-- END: Task 5 Solution -->
+
+    </div>
+
+    <h2>Task 6</h2>
+
+    <!-- BEGIN: Task 6 Solution -->
+
+    <!-- Table for the examination timetable -->
+    <table class="font-type" style="width: 700px;">
+        <caption style="font-weight: bold; margin-bottom: 10px">
+            UOW College Examination Timetable - Summer Session 2023 <!-- Table caption -->
+        </caption>
+
+        <tr>
+            <td style="background-color: #f8f8f8;" rowspan="5">
+                <!-- Cell spanning multiple rows with a background color -->
+                <img src="https://mywebspace.net.au/UOWC128/assignment_1/images/task_6.png"
+                    alt="University of Wollongong logo" style="width: 50%;"/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" class="subject-name" style="padding-left: 10px">
+                DPIT128 Introduction to Web Technology (Wollongong Only) <!-- Subject name -->
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" class="subject-name">
+                DPIT127 Network &amp; Communications (Wollongong Only) <!-- Subject name -->
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" class="subject-name">
+                DPIT114 System Analysis (Wollongong &amp; South Western Sydney) <!-- Subject name -->
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" class="subject-name">
+                DPIT111 Programming Fundamentals (Wollongong &amp; South Western Sydney) <!-- Subject name -->
+            </td>
+        </tr>
+        <tr>
+            <th colspan="4" style="background-color: #d3d3d3"> <!-- Header for examination details -->
+                Examination Times, Rooms &amp; Durations
+            </th>
+        </tr>
+        <tr>
+            <td class="subject-code">DPIT128</td> <!-- Subject code -->
+            <td class="subject-code">DPIT127</td> <!-- Subject code -->
+            <td class="subject-code">DPIT114</td> <!-- Subject code -->
+            <td class="subject-code">DPIT111</td> <!-- Subject code -->
+        </tr>
+        <tr>
+            <td>8:30am - 11:30am</td> <!-- Examination time -->
+            <td>2:30pm - 4:30pm</td> <!-- Examination time -->
+            <td>9:30am - 12:30pm</td> <!-- Examination time -->
+            <td>1:30pm - 3:30pm</td> <!-- Examination time -->
+        </tr>
+        <tr>
+            <td>27.G01</td> <!-- Room number -->
+            <td>27.G02</td> <!-- Room number -->
+            <td>27.103 &amp; 2.29</td> <!-- Room number -->
+            <td>27.104 &amp; 2.30</td> <!-- Room number -->
+        </tr>
+        <tr>
+            <td>3 Hours</td> <!-- Duration of the exam -->
+            <td>2 Hours</td> <!-- Duration of the exam -->
+            <td>3 Hours</td> <!-- Duration of the exam -->
+            <td>2 Hours</td> <!-- Duration of the exam -->
+        </tr>
+    </table>
+
+    <!-- END: Task 6 Solution -->
+</body>
+
+</html>

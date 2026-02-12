@@ -1,0 +1,95 @@
+<!-- Description:
+This XSD file defines the structure and constraints for validating the hotel_comparisons.xml data. It ensures that each hotel entry and the overall comparisons element follow a strict schema.
+
+Key Features:
+
+Root Element: <comparisons>
+
+Contains multiple <hotel> elements (maxOccurs="unbounded").
+
+Attributes:
+
+dated (required, xs:date) – date of data collection.
+
+location (required, xs:string) – hotel location.
+
+company (required, xs:string) – provider name.
+
+url (required, xs:anyURI) – provider website URL.
+
+Hotel Element: <hotel>
+
+Must include the following child elements in order:
+
+<name> – hotel name (xs:string).
+
+<stars> – hotel star rating (xs:positiveInteger).
+
+<reviews> – number of customer reviews (xs:positiveInteger).
+
+<score> – average customer score (xs:decimal).
+
+Validation & Constraints:
+
+Ensures data integrity and type safety.
+
+Allows unlimited hotel entries while enforcing proper element order and attribute requirements.
+
+Purpose:
+Used to validate XML hotel comparison data against a formal schema, ensuring correctness, consistency, and compatibility with XML parsers or applications.
+
+Technologies Used:
+
+XML Schema Definition (XSD) 1.0
+
+XML 1.0
+
+UTF-8 encoding -->
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- XSD Schema for validating hotel comparison data, defining the structure and constraints 
+     for the 'comparisons' element and its attributes and child elements. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <!-- Root element 'comparisons' -->
+    <!-- Represents the main container element for comparing multiple hotels -->
+    <xs:element name="comparisons">
+        <xs:complexType>
+            <xs:sequence>
+                <!-- 'hotel' element -->
+                <!-- Represents individual hotel details, allowing multiple entries -->
+                <xs:element name="hotel" maxOccurs="unbounded">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <!-- 'name' element -->
+                            <!-- Specifies the name of the hotel -->
+                            <xs:element name="name" type="xs:string" />
+                            <!-- 'stars' element -->
+                            <!-- Specifies the star rating of the hotel (must be a positive integer) -->
+                            <xs:element name="stars" type="xs:positiveInteger" />
+                            <!-- 'reviews' element -->
+                            <!-- Specifies the number of reviews the hotel has received -->
+                            <xs:element name="reviews" type="xs:positiveInteger" />
+                            <!-- 'score' element -->
+                            <!-- Specifies the average customer score for the hotel -->
+                            <xs:element name="score" type="xs:decimal" />
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+            <!-- 'dated' attribute -->
+            <!-- Specifies the date of the comparisons (required) -->
+            <xs:attribute name="dated" type="xs:date" use="required" />
+            <!-- 'location' attribute -->
+            <!-- Specifies the location of the hotels being compared (required) -->
+            <xs:attribute name="location" type="xs:string" use="required" />
+            <!-- 'company' attribute -->
+            <!-- Specifies the company conducting the comparisons (required) -->
+            <xs:attribute name="company" type="xs:string" use="required" />
+            <!-- 'url' attribute -->
+            <!-- Specifies the website URL of the company (required) -->
+            <xs:attribute name="url" type="xs:anyURI" use="required" />
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

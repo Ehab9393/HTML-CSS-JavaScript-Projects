@@ -1,0 +1,226 @@
+<!-- Description:
+This HTML file demonstrates a JavaScript timer with image cycling, simulating a clock animation with interval control and direction reversal.
+
+Key Features:
+
+Clock Image Cycling:
+
+A clock image changes through 4 states, stored in an array imageFiles.
+
+Uses setInterval to cycle images automatically at a selected interval.
+
+Interval Selection:
+
+Users can choose 1s, 3s, or 5s intervals via radio buttons.
+
+Once the timer starts, interval options are disabled to prevent changes.
+
+Reverse Direction:
+
+A checkbox toggles the cycling direction (forward/backward).
+
+When checked, the image sequence reverses.
+
+Start and Stop Controls:
+
+Start button begins the timer using the selected interval.
+
+Stop button stops the timer and re-enables interval selection.
+
+Styling:
+
+Clock image is circular with shadow.
+
+Buttons and checkboxes are styled with borders, spacing, and pointer cursor.
+
+Containers separate the clock and control sections with light backgrounds.
+
+JavaScript Logic:
+
+startInterval() starts the cycling timer.
+
+stopInterval() stops the timer and re-enables radio buttons.
+
+cycleImage() updates the image according to current index and reverse checkbox. -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>DPIT128: Assignment 4 (Task 2)</title>
+  <style>
+     /* BEGIN: Template CSS (DO NOT ALTER/REMOVE) ----------- */
+
+    body {
+      background-color: #ededed;
+      text-align: center;
+    }
+
+    /* Add a focus effect for inputs and select elements */
+    input:focus,
+    select:focus {
+      box-shadow: 0px 0px 1px 1px #95b7ee; /* Light blue focus outline */
+      outline: none;
+    }
+     /* END: Template CSS (DO NOT ALTER/REMOVE) ------------- */
+    /* INSERT INTERNAL CSS HERE */
+    .container {
+      border: 1px dotted #808080; /* Grey dotted border */
+      background-color: #f8f8f8; /* Light grey background */
+    }
+
+    /* Checkbox section styling */
+    .checkbox-style {
+      background-color: #bfbfbf; /* Medium grey background */
+      padding: 20px 0; /* Add vertical padding for a larger checkbox section */
+    }
+
+    /* Style the clock image */
+    img {
+      width: 200px; /* Set the image width */
+      box-shadow: 5px 5px 5px 5px #888888; /* Add a shadow around the image */
+      border-radius: 100px; /* Make the image circular */
+      margin: 30px; /* Add spacing around the image */
+    }
+
+    /* Style for the buttons */
+    button {
+      margin: 20px; /* Add spacing around the buttons */
+      padding-inline: 20px; /* Add horizontal padding for larger buttons */
+      border: 1px dotted #808080; /* Grey dotted border */
+      border-radius: 5px; /* Round the button corners */
+    }
+    button:focus {
+      outline: 1px dotted blue; /* Dotted blue outline */
+    }
+
+    /* Add pointer cursor and font styling for buttons and inputs */
+    button,
+    input {
+      cursor: pointer; /* Change cursor to a pointer */
+      font-family: Arial, Helvetica, sans-serif; /* Set a clean, sans-serif font */
+    }
+  </style>
+
+  <script>
+
+    // INSERT INTERNAL JAVASCRIPT HERE
+    // Array containing the URLs of the clock images
+    const imageFiles = [
+      "https://mywebspace.net.au/UOWC128/assignment_4/images/clock_state_1.png",
+      "https://mywebspace.net.au/UOWC128/assignment_4/images/clock_state_2.png",
+      "https://mywebspace.net.au/UOWC128/assignment_4/images/clock_state_3.png",
+      "https://mywebspace.net.au/UOWC128/assignment_4/images/clock_state_4.png"
+    ];
+
+    var index = 0; // Tracks the current image index
+    var myInterval = null; // Stores the active interval IDal
+    function startInterval() {
+      // Get the selected interval value from the radio buttons
+      var duration = document.querySelector("input[name='interval']:checked").value;
+
+      // Disable all radio buttons to prevent changes while the timer is running
+      var radios = document.querySelectorAll("input[name='interval']");
+      for (var i = 0; i < radios.length; i++) {
+        radios[i].disabled = true;
+      }
+
+      // Clear any existing timer to prevent multiple timers
+      if (myInterval != null) {
+        clearInterval(myInterval);
+      }
+
+      // Start a new timer and call cycleImage at the specified interval
+      myInterval = setInterval(cycleImage, duration);
+    }
+
+    // Stop the timer and re-enable radio buttons
+    function stopInterval() {
+      // Clear the active timer if it exists
+      if (myInterval != null) {
+        clearInterval(myInterval); // Stop the timer
+        myInterval = null; // Reset the timer ID
+      }
+
+      // Enable all radio buttons for interval selection
+      var radios = document.querySelectorAll("input[name='interval']");
+      for (var i = 0; i < radios.length; i++) {
+        radios[i].disabled = false;
+      }
+    }
+
+    // Update the displayed image based on the current index
+    function cycleImage() {
+      // Check if "Reverse Direction" checkbox is selected
+      var reverse = document.getElementById("reverse-direction").checked;
+
+      if (reverse) {
+        // Move backwards in the image array
+        if (index === 0) {
+          index = imageFiles.length - 1; // Loop to the last image
+        } else {
+          index--; // Go to the previous image
+        }
+      } else {
+        // Move forwards in the image array
+        if (index === imageFiles.length - 1) {
+          index = 0; // Loop to the first image
+        } else {
+          index++; // Go to the next image
+        }
+      }
+
+      // Update the image element with the current image
+      document.getElementById("image-1").src = imageFiles[index];
+    }
+  </script>
+</head>
+
+<body>
+  <h1>DPIT128: Assignment 4</h1>
+  <h2>Ihab AL-NASHEEI (8867197)</h2>
+  <h3>Date Due: 20/12/2024</h3>
+  <hr>
+
+  <!-- Display academic integrity policy link -->
+  <p style="font-weight: bold;">
+    I have viewed the College&apos;s policy regarding Academic Integrity as provided at the following URL:<br>
+    <a href="https://www.uowcollege.edu.au/site-assets/uow-college-australia/documents/policies-and-procedures/16-02-2023-Academic-Integrity-and-Student-Conduct-Policy.pdf"
+      target="_blank">
+      Academic Integrity and Student Conduct Policy
+    </a>
+  </p>
+  <hr>
+
+  <h2>Task 2: JavaScript Timer</h2>
+  <!-- BEGIN: Task 2 Solution -->
+  <!-- Container for the clock and interval controls -->
+  <div class="container">
+    <!-- Clock image -->
+    <img id="image-1" src="https://mywebspace.net.au/UOWC128/assignment_4/images/clock_state_1.png" alt="Clock">
+
+    <!-- Interval selection using radio buttons -->
+    <div>
+      <div><label><input type="radio" name="interval" value="1000" checked> 1 Second interval</label></div>
+      <div><label><input type="radio" name="interval" value="3000"> 3 Second interval</label></div>
+      <div><label><input type="radio" name="interval" value="5000"> 5 Second interval</label></div>
+    </div>
+
+    <!-- Reverse direction checkbox -->
+    <br>
+    <div class="checkbox-style">
+      <label><input type="checkbox" id="reverse-direction"> Reverse Direction</label>
+    </div>
+    <br>
+  </div>
+
+  <!-- Start and Stop buttons -->
+  <div class="container">
+    <button onclick="startInterval()">Start</button>
+    <button onclick="stopInterval()">Stop</button>
+  </div>
+  <!-- END: Task 2 Solution -->
+</body>
+
+</html>

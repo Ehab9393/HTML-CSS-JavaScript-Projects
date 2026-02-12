@@ -1,0 +1,240 @@
+
+<!-- Purpose:
+This task demonstrates how to use AJAX to fetch an external XML file, parse it, and display the data dynamically in an HTML table. The XML file contains hotel comparison data (as in Task 1), including hotel name, star rating, number of reviews, and overall score. The assignment highlights:
+
+XML parsing in JavaScript
+
+Dynamic HTML table generation
+
+Conditional formatting (highlighting scores)
+
+Star rating images
+
+Date formatting -->
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>DPIT128: Assignment 5 (Task 2)</title>
+  <style>
+    /* BEGIN: Template CSS (DO NOT ALTER/REMOVE) ----------- */
+
+    body {
+      background-color: #ededed;
+      text-align: center;
+    }
+
+    input:focus {
+      box-shadow: 0px 0px 1px 1px #8eb5d5;
+      outline: none;
+    }
+
+    input:hover {
+      cursor: pointer;
+    }
+
+    /* END: Template CSS (DO NOT ALTER/REMOVE) ------------- */
+
+    /* INSERT INTERNAL CSS HERE */
+
+    /*styling the input button*/
+    input {
+      width: 100px;
+      /* Sets the width of the input field */
+      padding: 10px;
+      background-color: #ecf2f4;
+      border-radius: 3px;
+      /* Rounds the corners of the input field */
+    }
+
+    /*caption style*/
+    caption {
+      font-size: 21px;
+      /* Sets font size for the table caption */
+      font-weight: bold;
+      /* Makes the caption text bold */
+      padding-top: 30px;
+      /* Adds padding above the caption */
+      padding-bottom: 10px;
+      /* Adds padding below the caption */
+    }
+
+    td,
+    th {
+      padding: 10px;
+      /* Adds padding inside table cells */
+      font-size: 20px;
+      /* Sets font size for table text */
+      border: 1px solid #808080;
+      /* Adds a grey border to table cells */
+    }
+
+    th {
+      background-color: #b9b9b9;
+      /* set background color for table headers */
+    }
+
+    table {
+      border-collapse: collapse;
+      /* Merges table borders */
+      margin: auto;
+      /* Centers the table on the page */
+      width: 800px;
+      /* Sets the width of the table */
+    }
+
+    .low-score {
+      background-color: #ff9999;
+      /* Red background for low scores */
+    }
+
+    .mid-score {
+      background-color: #ffdb99;
+      /* Orange background for medium scores */
+    }
+
+    .high-score {
+      background-color: #99cc99;
+      /* Green background for high scores */
+    }
+
+    tr:nth-child(even) {
+      background-color: #e0e0e0;
+      /* background color for even rows */
+    }
+
+    .left-align {
+      text-align: left;
+      /* Aligns text to the left */
+    }
+  </style>
+  <script>
+
+    // INSERT INTERNAL JAVASCRIPT HERE
+    // Function to initiate an AJAX request to fetch the XML file
+    function processRequest() {
+      const xhr = new XMLHttpRequest();   // Creates a new XMLHttpRequest object
+      xhr.onreadystatechange = function () {
+        // Checks if the request is complete and successful
+        if (this.readyState == 4 && this.status == 200) {
+          processResponse(this.responseXML);   // Calls the response processing function
+        }
+      };
+      xhr.open('GET', 'A5_TASK1.xml', true);    // Opens an asynchronous GET request
+      xhr.send();   // Sends the request
+    }
+
+    // Function to process the response XML and generate the table
+    function processResponse(xmlTree) {
+
+      let output = "";   // Initializes the output string
+      const comparisons = xmlTree.getElementsByTagName("comparisons")[0];  // Gets the first <comparisons> element
+      const url = comparisons.getAttribute("url");  // Extracts the URL attribute
+      const company = comparisons.getAttribute("company");   // Extracts the company attribute
+      const location = comparisons.getAttribute("location");   // Extracts the location attribute
+      const hotels = xmlTree.getElementsByTagName("hotel");    // Gets all <hotel> elements
+
+      // Starts building the table  
+      output += "<table>";
+      output += `<caption><a href="${url}" target="_blank">${company}</a>: ${location} Search Results</caption>`;
+      output += "<tr>";
+      output += "<th> Result #</th>";
+      output += `<th> Hotel Name </th>`;
+      output += "<th> Star Rating</th>";
+      output += "<th> Total Reviews</th>";
+      output += "<th> Overall Score </th>";
+      output += "</tr>";
+
+      // Iterates through each hotel and builds a table row
+      for (let i = 0; i < hotels.length; i++) {
+        const name = hotels[i].getElementsByTagName("name")[0].textContent;
+        const stars = parseInt(hotels[i].getElementsByTagName("stars")[0].textContent);
+        const reviews = parseInt(hotels[i].getElementsByTagName("reviews")[0].textContent);
+        const score = parseFloat(hotels[i].getElementsByTagName("score")[0].textContent);
+
+        const formattedReviews = new Intl.NumberFormat().format(reviews); // Add commas to reviews
+        let scoreClass = ""; // Initializes the CSS class for the score cell
+
+        // Determines the score class based on the score value
+        if (score < 7.5) {
+          scoreClass = "low-score";
+        } else if (score < 8.0) {
+          scoreClass = "mid-score";
+        } else {
+          scoreClass = "high-score";
+        }
+
+        let starImage = ""; // Initializes the image URL for the star rating
+        // Selects the star image based on the star rating
+        switch (stars) {
+          case 1:
+            starImage = "https://mywebspace.net.au/UOWC128/assignment_5/images/1_star.png";
+            break;
+          case 2:
+            starImage = "https://mywebspace.net.au/UOWC128/assignment_5/images/2_stars.png";
+            break;
+          case 3:
+            starImage = "https://mywebspace.net.au/UOWC128/assignment_5/images/3_stars.png";
+            break;
+          case 4:
+            starImage = "https://mywebspace.net.au/UOWC128/assignment_5/images/4_stars.png";
+            break;
+          case 5:
+            starImage = "https://mywebspace.net.au/UOWC128/assignment_5/images/5_stars.png";
+            break;
+        }
+
+        // Adds a row to the table
+        output += `<tr>
+              <td>${i + 1}</td>
+              <td  class="left-align">${name}</td>
+              <td><img src="${starImage}" alt="${stars} stars" style="height: 20px;"></td>
+              <td>${formattedReviews}</td>
+              <td class="${scoreClass}">${score.toFixed(1)}</td>
+            </tr>`;
+      }
+      output += `</table>`;   // close the table tag
+
+      // Formats and adds the date
+      const date = xmlTree.getElementsByTagName("comparisons")[0].getAttribute("dated");
+      const [year, month, day] = date.split("-"); // Splits the date into parts
+      const formattedDate = `${day}/${month}/${year}`;
+      console.log(formattedDate);  // Formats the date as DD/MM/YYYY
+      output += `<h3>This result set was last updated on ${formattedDate}</h3>`;
+
+      // Inserts the generated output into the page
+      document.getElementById("output-div").innerHTML = output;
+    }
+  </script>
+</head>
+
+<body>
+  <h1>DPIT128: Assignment 5</h1>
+  <h2>Ihab AL-NASHEEI (8867197)</h2>
+  <h3>Date Due: 17/01/2025</h3>
+  <hr>
+  <p style="font-weight: bold;">
+    I have viewed the College&apos;s policy regarding Academic Integrity as provided at the following URL:<br>
+    <a href="https://www.uowcollege.edu.au/site-assets/uow-college-australia/documents/policies-and-procedures/16-02-2023-Academic-Integrity-and-Student-Conduct-Policy.pdf"
+      target="_blank">
+      https://www.uowcollege.edu.au/site-assets/uow-college-australia/documents/policies-and-procedures/16-02-2023-Academic-Integrity-and-Student-Conduct-Policy.pdf
+    </a>
+  </p>
+  <hr>
+  <h2>Task 2: AJAX &AMP; XML</h2>
+
+  <!-- BEGIN: Task 2 Solution -->
+
+  <!-- Button to start the AJAX request -->
+  <input type="button" value="start" onclick="processRequest();" autofocus>
+
+  <!-- Placeholder where the generated table and results will be displayed -->
+  <div id="output-div"></div>
+
+  <!-- END: Task 2 Solution -->
+</body>
+
+</html>

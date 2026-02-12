@@ -1,0 +1,242 @@
+
+<!-- Description:
+This file implements a dynamic style customizer using JavaScript and localStorage. Users can change the background color, foreground color, box shadow depth, and border style of a heading element. Their preferences are saved in localStorage so they persist across page reloads.
+
+Key Features
+
+Dynamic Style Customization:
+
+Background color: Select from pastel or primary color palettes.
+
+Foreground color: Choose using a color picker.
+
+Box shadow depth: Adjustable using a range slider (0–7 pixels).
+
+Border style: Select between dotted or solid using radio buttons.
+
+Persistent Settings with localStorage:
+
+All changes are saved in localStorage.
+
+On page load, the loadPreferences() function:
+
+Reads stored values.
+
+Applies them to the heading element (output-h).
+
+Updates the input controls to reflect stored preferences.
+
+Default values are applied if no saved preferences exist.
+
+Real-Time Updates:
+
+The updatePreferences() function:
+
+Saves current selections to localStorage.
+
+Immediately applies them to the heading element.
+
+Changes take effect without needing a page reload.
+
+User Interface & Styling:
+
+Inputs are styled consistently with margins for readability.
+
+The container is visually distinct with rounded corners, a shadow, and dotted border.
+
+The output heading has a rounded style and central alignment.
+
+How It Works
+
+User interacts with any of the input controls (dropdown, color picker, slider, radio button).
+
+updatePreferences() saves the chosen values to localStorage and applies them to the heading (output-h).
+
+On subsequent visits, loadPreferences() reads the stored values and restores the heading style automatically. -->
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>DPIT128: Assignment 4 (Task 4)</title>
+  <style>
+    /* BEGIN: Template CSS (DO NOT ALTER/REMOVE) ----------- */
+
+    body {
+      background-color: #ededed;
+      text-align: center;
+    }
+
+    input:focus,
+    select:focus {
+      box-shadow: 0px 0px 1px 1px #95b7ee;
+      outline: none;
+    }
+
+    /* END: Template CSS (DO NOT ALTER/REMOVE) ------------- */
+
+    /* INSERT INTERNAL CSS HERE */
+    /* Style for the container holding input elements */
+    .container {
+      border: 1px dotted #a8a8a8;
+      border-radius: 40px 10px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      width: 360px;
+      background-color: #f8f8f8;
+      box-shadow: 5px 5px 5px #808080;
+      padding: 20px;
+      text-align: left;
+      margin: 20px auto;
+    }
+
+    /* Style for the select dropdown */
+    .select-design {
+      width: 150px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+    }
+
+    /* Margin for input and select elements */
+    select,
+    input[type="color"],
+    input[type="range"],
+    input[type="radio"] {
+      margin-left: 40px;
+    }
+
+    /* Style for labels */
+    label {
+      text-align: left;
+      margin-left: 10px;
+    }
+
+    /* Style for the output heading */
+    .header-one {
+      width: 525px;
+      height: 50px;
+      border-radius: 10px 40px;
+      font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+      text-align: center;
+      padding: 20px;
+      margin: 20px auto;
+    }
+  </style>
+  <script>
+
+    // INSERT INTERNAL JAVASCRIPT HERE
+    // Function to load saved preferences from localStorage and apply them
+    function loadPreferences() {
+      const output = document.getElementById("output-h");  // Reference to the heading element
+      // Load background color
+      if (localStorage.background) {
+        output.style.backgroundColor = localStorage.background;
+        document.getElementById("background-color").value = localStorage.background;
+      }
+      else {
+        output.style.backgroundColor = "#ffe5e5";  // Default background color
+      }
+      // Load foreground (text) color
+      if (localStorage.foreground) {
+        output.style.color = localStorage.foreground;
+        document.getElementById("foreground-color").value = localStorage.foreground;
+      }
+      else {
+        output.style.color = "#000000";    // Default text color
+      }
+      // Load box shadow depth
+      if (localStorage.shadow && localStorage.shadow > 0) {
+        output.style.boxShadow = `5px 5px ${localStorage.shadow}px #808080`;
+        document.getElementById("box-shadow").value = localStorage.shadow;
+      }
+      else {
+        output.style.boxShadow = "none";   // Default box shadow
+        document.getElementById("box-shadow").value = 0;
+      }
+      // Load border style
+      if (localStorage.border) {
+        const defaultBorder = document.querySelector('input[name="border-style"]:checked').value;
+        output.style.border = `1px ${defaultBorder} #a8a8a8`;
+      }
+      else {
+        output.style.border = `1px dotted #a8a8a8`;    // Default border style
+      }
+    }
+    // Function to save user preferences to localStorage and apply them
+    function updatePreferences() {
+      // Save values to localStorage
+      localStorage.background = document.getElementById("background-color").value;
+      localStorage.foreground = document.getElementById("foreground-color").value;
+      localStorage.shadow = document.getElementById("box-shadow").value;
+      localStorage.border = document.querySelector('input[name="border-style"]:checked').value;
+      // Re-apply preferences to the output
+      loadPreferences();
+    }
+
+  </script>
+</head>
+
+<body onload="loadPreferences();"> <!-- Load preferences on page load -->
+  <h1>DPIT128: Assignment 4</h1>
+  <h2>Ihab AL-NASHEEI (8867197)</h2>
+  <h3>Date Due: 20/12/2024</h3>
+  <hr>
+  <p style="font-weight: bold;">
+    I have viewed the College&apos;s policy regarding Academic Integrity as provided at the following URL:<br>
+    <a href="https://www.uowcollege.edu.au/site-assets/uow-college-australia/documents/policies-and-procedures/16-02-2023-Academic-Integrity-and-Student-Conduct-Policy.pdf"
+      target="_blank">
+      https://www.uowcollege.edu.au/site-assets/uow-college-australia/documents/policies-and-procedures/16-02-2023-Academic-Integrity-and-Student-Conduct-Policy.pdf
+    </a>
+  </p>
+  <hr>
+  <h2>Task 4: Local Storage &amp; JavaScript Styling</h2>
+
+  <!-- BEGIN: Task 4 Solution -->
+
+  <div class="container">
+    <div> <!-- Background Colour Dropdown -->
+      <label for="background-color">Background Colour: </label>
+      <select name="Background Color" id="background-color" class="select-design" onchange="updatePreferences();">
+        <optgroup label="Pastel">
+          <option value="#ffe5e5" selected>Red (#ffe5e5)</option>
+          <option value="#e5f2e5">Green (#e5f2e5)</option>
+          <option value="#e5e5ff">Blue (#e5e5ff)</option>
+        </optgroup>
+        <optgroup label="Primary">
+          <option value="#ff0000">Red (#ff0000)</option>
+          <option value="#008000">Green (#008000)</option>
+          <option value="#0000ff">Blue (#0000ff)</option>
+        </optgroup>
+      </select>
+    </div>
+    <br>
+    <div> <!-- Foreground Colour Picker -->
+      <label for="foreground-color">Foreground Colour: </label>
+      <input type="color" id="foreground-color" value="#000000" onchange="updatePreferences();">
+    </div>
+    <br>
+    <div>
+      <label for="box-shadow" >Box Shadow Depth: </label> <!-- Box Shadow Depth Range -->
+      <input type="range" id="box-shadow"  value="0" min="0" max="7" onchange="updatePreferences();">
+    </div>
+    <br>
+    <div> <!-- Border Style Radio Buttons -->
+      <label>Border Style Value:</label>
+      <label>
+        <input type="radio" name="border-style" value="dotted" onchange="updatePreferences();" checked>Dotted
+      </label>
+      <label>
+        <input type="radio" name="border-style" value="solid" onchange="updatePreferences();">Solid
+      </label>
+    </div>
+  </div>
+  <div> <!-- Output Header -->
+    <h1 class="header-one" id="output-h">Introduction to Web Technology</h1>
+  </div>
+
+  <!-- END: Task 4 Solution -->
+</body>
+
+</html>

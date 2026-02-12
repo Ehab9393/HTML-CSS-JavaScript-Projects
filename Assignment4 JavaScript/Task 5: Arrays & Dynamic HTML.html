@@ -1,0 +1,252 @@
+
+<!-- Purpose
+
+This task demonstrates array manipulation, input validation, and dynamic HTML generation using JavaScript. The user is prompted to enter six numeric values within a specified range, and the program calculates key statistical properties, displaying the results in a dynamically generated summary table.
+
+The main objectives are:
+
+Validate multiple user inputs.
+
+Store values in an array.
+
+Perform calculations on the array: sum, average, median, range, minimum, maximum.
+
+Generate and display a styled table dynamically.
+
+Handle errors gracefully when inputs are invalid. -->
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>DPIT128: Assignment 4 (Task 5)</title>
+  <style>
+    /* BEGIN: Template CSS (DO NOT ALTER/REMOVE) ----------- */
+
+    body {
+      background-color: #ededed;
+      text-align: center;
+    }
+
+    input:focus,
+    select:focus {
+      box-shadow: 0px 0px 1px 1px #95b7ee;
+      outline: none;
+    }
+
+    /* END: Template CSS (DO NOT ALTER/REMOVE) ------------- */
+
+    /* INSERT INTERNAL CSS HERE */
+    /* Styling for the input container to match requirements */
+    .input-container {
+      display: inline-block;
+      /* Keeps inputs on the same line */
+      border: 1px dotted #a8a8a8;
+      background-color: #dbdbdb;
+      margin: 10px;
+      /* Adds space between inputs */
+      padding: 10px;
+    }
+
+    /* Styling for labels under each input field */
+    label {
+
+      display: block;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 22px;
+      font-weight: bold;
+      color: #76797a;
+      padding: 5px;
+    }
+
+    label,
+    button {
+      cursor: pointer;
+      /* Changes cursor to pointer on hover */
+    }
+
+    /* Styling for the number input fields */
+
+    input {
+      width: 75px;
+      height: 75px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 40px;
+      font-weight: bold;
+      border: 1px dotted #468499;
+      background-color: #ecf2f4;
+      color: #2f3030;
+      text-align: center;
+      /* Centers text in the input field */
+    }
+
+    /* Styling for the Start button */
+    #start {
+      width: 100px;
+      padding: 10px;
+      background-color: #ecf2f4;
+      margin: 20px;
+      border: 1px dotted blue;
+      border-radius: 5px;
+      /* Adds rounded corners to the button */
+    }
+
+    /* Styling for the summary table */
+    .summary-table {
+      border-collapse: collapse;
+      margin: 20px auto;
+      width: 450px;
+      border: 1px dotted #468499;
+    }
+
+    /* Styling for table headers */
+    th {
+      background-color: #ecf2f4;
+      border: 1px dotted #468499;
+      color: #525455;
+      text-align: left;
+      padding: 7px;
+    }
+
+    /* Styling for table cells */
+    td {
+      border: 1px dotted #468499;
+      color: #2f3030;
+      text-align: center;
+      padding: 7px;
+      font-weight: bold;
+    }
+  </style>
+  <script>
+
+    // INSERT INTERNAL JAVASCRIPT HERE
+
+    /*Main function triggered when the "Start" button is clicked.Validates user input, converts to numbers, and generates the summary table.*/
+    function startAction() {
+      const output = document.getElementById("output-div");
+      output.innerHTML = "";   // Clear previous output
+      // Collect user input values
+      const numberArray = [
+        document.getElementById("number-1").value,
+        document.getElementById("number-2").value,
+        document.getElementById("number-3").value,
+        document.getElementById("number-4").value,
+        document.getElementById("number-5").value,
+        document.getElementById("number-6").value
+      ];
+      // Validate user input
+      for (let i = 0; i < numberArray.length; i++) {
+        if (numberArray[i] === "" || isNaN(numberArray[i]) || numberArray[i] < 1 || numberArray[i] > 99) {
+          showError(document.getElementById("output-div"));
+          return;
+        }
+        numberArray[i] = Number(numberArray[i]);
+      }
+      // Generate the summary table with valid numbers
+      generateSummaryTable(numberArray);
+    }
+    //Generates the summary table with statistical values
+    function generateSummaryTable(numberArray) {
+
+      // Sort the array in ascending order
+      numberArray.sort(function (e1, e2) { return e1 - e2; });
+
+      // Calculate required statistics
+      const numValues = numberArray.length;
+      const sumValues = numberArray.reduce(function (a, b) { return a + b; }, 0);
+      const avgValues = (sumValues / numValues).toFixed(2);
+      const lowestValue = numberArray[0];
+      const highestValue = numberArray[numberArray.length - 1];
+      const rangeValues = highestValue - lowestValue;
+      const medianValue = calculateMedian(numberArray).toFixed(2);
+
+      // Build the summary table using template literals
+      const table = `
+        <table class ="summary-table">
+          <tr><th> Number of Values</th><td>${numValues}</td></tr>
+          <tr><th> Sum of Values</th><td>${sumValues}</td></tr>
+          <tr><th> Average of Values</th><td>${avgValues}</td></tr>
+          <tr><th> Range of Values</th><td>${rangeValues}</td></tr>
+          <tr><th> Lowest Value</th><td>${lowestValue}</td></tr>
+          <tr><th> Highest Value</th><td>${highestValue}</td></tr>
+          <tr><th> Median Value</th><td>${medianValue}</td></tr>
+        </table>
+        `;
+      document.getElementById("output-div").innerHTML = table;   // Display table
+    }
+    function calculateMedian(array) {       //calculate the median
+      var mid = Math.floor(array.length / 2);
+      if (array.length % 2 === 0) {
+        return (array[mid - 1] + array[mid]) / 2;
+      }
+      return array[mid];
+    }
+
+
+    function showError(output) {
+      output.innerHTML = `
+          <div class="error">
+            <img src="https://mywebspace.net.au/UOWC128/assignment_4/images/error_state.png" alt="Error">
+          </div>
+        `;
+    }
+
+  </script>
+</head>
+
+<body>
+  <h1>DPIT128: Assignment 4</h1>
+  <h2>Ihab AL-NASHEEI (8867197)</h2>
+  <h3>Date Due: 20/12/2024</h3>
+  <hr>
+  <p style="font-weight: bold;">
+    I have viewed the College&apos;s policy regarding Academic Integrity as provided at the following URL:<br>
+    <a href="https://www.uowcollege.edu.au/site-assets/uow-college-australia/documents/policies-and-procedures/16-02-2023-Academic-Integrity-and-Student-Conduct-Policy.pdf"
+      target="_blank">
+      https://www.uowcollege.edu.au/site-assets/uow-college-australia/documents/policies-and-procedures/16-02-2023-Academic-Integrity-and-Student-Conduct-Policy.pdf
+    </a>
+  </p>
+  <hr>
+  <h2>Task 5: Arrays &amp; Dynamic HTML</h2>
+
+  <!-- BEGIN: Task 5 Solution -->
+  <h3>Please enter 6 numbers between 1 and 99 inclusive:</h3>
+
+  <!-- Input Fields -->
+  <div class="input-container">
+    <input type="text" id="number-1" maxlength="2" autofocus>
+    <label for="number-1">1</label>
+  </div>
+  <div class="input-container">
+    <input type="text" id="number-2" maxlength="2">
+    <label for="number-2">2</label>
+  </div>
+  <div class="input-container">
+    <input type="text" id="number-3" maxlength="2">
+    <label for="number-3">3</label>
+  </div>
+  <div class="input-container">
+    <input type="text" id="number-4" maxlength="2">
+    <label for="number-4">4</label>
+  </div>
+  <div class="input-container">
+    <input type="text" id="number-5" maxlength="2">
+    <label for="number-5">5</label>
+  </div>
+  <div class="input-container">
+    <input type="text" id="number-6" maxlength="2">
+    <label for="number-6">6</label>
+  </div>
+  <!-- Start Button -->
+  <div>
+    <button id="start" onclick="startAction();">
+      Start
+    </button>
+  </div>
+  <div id="output-div"></div> <!-- Output Div -->
+  <!-- END: Task 5 Solution -->
+</body>
+
+</html>

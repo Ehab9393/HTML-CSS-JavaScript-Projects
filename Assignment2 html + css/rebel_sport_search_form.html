@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<!-- Description:
+This HTML file creates a styled search form for Rebel Sport’s website. Users can enter search terms, limit results, and sort items by price, then submit the form to view results in a new tab.
+
+Key Features:
+
+Rebel Sport Search Form:
+
+Text input for search terms with placeholder and autofocus.
+
+Submit button opens Rebel Sport search results in a new tab.
+
+Reset button clears input fields.
+
+Checkbox to limit search results to 12 items per page.
+
+Dropdown menu to sort items by price (ascending or descending).
+
+Styling and Layout:
+
+Central container with dotted borders, shadows, and rounded corners using .container and .rounding.
+
+Background image applied to the main container.
+
+Rebel Sport logo included with spacing via .img-spacing.
+
+Inputs, buttons, and dropdowns have consistent font, padding, margins, and hover effects.
+
+Accessibility and Template:
+
+Labels properly linked to input fields and checkboxes.
+
+Page background color ensures readability and a clean layout.
+
+Includes a reference link to the College Academic Integrity policy.
+
+Technologies Used:
+
+HTML5
+
+CSS (internal styling using class and element selectors)
+
+Purpose:
+Demonstrates HTML form creation, advanced input options (checkboxes and select dropdowns), styling, and linking form submissions to an external e-commerce website. -->
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>DPIT128: Assignment 2 (Task 3)</title>
+  <style>
+    /* BEGIN: Template CSS (DO NOT ALTER/REMOVE) ----------- */
+
+    .container {
+      border: 1px dotted #404040;
+      box-shadow: 5px 5px 5px #808080;
+      margin-bottom: 30px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: left;
+      width: 665px;
+    }
+
+    .field-label {
+      float: left;
+      line-height: 27px;
+      width: 110px;
+    }
+
+    body {
+      background-color: #ededed;
+      text-align: center;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      box-shadow: 0px 0px 1px 1px #99c65c;
+      outline: none;
+    }
+
+    input[type="reset"],
+    input[type="submit"],
+    label {
+      height: 25px;
+      width: 60px;
+    }
+
+    input[type="reset"],
+    input[type="submit"],
+    select {
+      border: 1px dotted #404040;
+    }
+
+    input[type="reset"]:hover,
+    input[type="submit"]:hover,
+    label:hover,
+    select:hover {
+      cursor: pointer;
+    }
+
+    /* END: Template CSS (DO NOT ALTER/REMOVE) ------------- */
+
+    /* INSERT INTERNAL CSS HERE */
+    /* Default styling for all div elements */
+    div {
+      font-family: Arial, Helvetica, sans-serif;
+      /* Font styling for a clean appearance */
+      font-size: 14px;
+      /* Default font size for readability */
+    }
+
+    /* Adds margin for spacing */
+    .spacing {
+      margin: 20px;
+      /* Adds space around the form sections */
+    }
+
+    /* Adds margin for the image */
+    .img-spacing {
+      margin: 20px;
+      /* Adds space around the image */
+    }
+
+    /* Styles for specific input types */
+    input[type="text"]{
+      background-color: #fffff9;
+      /* Light background color for inputs */
+      padding: 5px;
+      /* Padding inside the input fields */
+      border: 1px dotted #404040;
+      /* Dotted border for a subtle effect */
+    }
+
+    /* Font styling for all inputs and select elements */
+    input,
+    select {
+      font-family: Arial, Helvetica, sans-serif;
+      /* Consistent font style */
+      font-size: 13px;
+      /* Slightly smaller font size for inputs */
+      margin: 5px;
+    }
+
+    /* Adds rounded corners to elements */
+    .rounding {
+      border-radius: 5px;
+      /* Rounds corners for smoother edges */
+    }
+  </style>
+</head>
+
+<body>
+  <h1>DPIT128: Assignment 2</h1>
+  <h2>Ihab AL-NASHEEI (8867197)</h2>
+  <h3>Date Due: 22/11/2024</h3>
+  <hr>
+  <p style="font-weight: bold;">
+    I have viewed the College&apos;s policy regarding Academic Integrity as provided at the following URL:<br>
+    <a href="https://www.uowcollege.edu.au/site-assets/uow-college-australia/documents/policies-and-procedures/16-02-2023-Academic-Integrity-and-Student-Conduct-Policy.pdf"
+      target="_blank">
+      https://www.uowcollege.edu.au/site-assets/uow-college-australia/documents/policies-and-procedures/16-02-2023-Academic-Integrity-and-Student-Conduct-Policy.pdf
+    </a>
+  </p>
+  <hr>
+  <h2>Task 3</h2>
+
+  <!-- BEGIN: Task 3 Solution -->
+
+  <!-- Main container with background image -->
+  <div style="background-image:url('https://mywebspace.net.au/UOWC128/assignment_2/images/bg_tile.png');" class="container rounding">
+    <!-- Rebel Sport logo with spacing -->
+    <img src="https://mywebspace.net.au/UOWC128/assignment_2/images/task_3.png" alt="rebel sport logo" autofocus
+      style="width: 50%;" class="img-spacing">
+
+    <!-- Form container with spacing -->
+    <div class="spacing">
+      <!-- Form for Rebel Sport search, opens results in a new tab -->
+      <form action="https://www.rebelsport.com.au/search" method="GET" target="_blank">
+
+        <!-- Section for search terms and buttons -->
+        <div>
+          <label for="search">Search Terms: &nbsp;</label> <!-- Label for search input -->
+          <input type="text" id="search" name="q" placeholder="Please enter search terms here..." style="width: 350px;"
+            class="rounding"> <!-- Search input field with placeholder -->
+          <input type="submit" value=" Submit " class="rounding"> <!-- Submit button -->
+          <input type="reset" value=" Reset " class="rounding"> <!-- Reset button -->
+        </div>
+        <br>
+
+        <!-- Section for limiting search results -->
+        <div>
+          <input type="checkbox" id="limit" name="sz" value="12" checked> <!-- Checkbox for limiting results -->
+          <label for="limit">Limit search results to 12 items per page </label> <!-- Label for checkbox -->
+        </div>
+        <br>
+
+        <!-- Section for sorting options -->
+        <div>
+          <select name="srule" id="srule" class="rounding"> <!-- Dropdown for sorting by price -->
+            <!-- Dropdown options -->
+            <option value="price-ascending" selected>Sort items by price (ascending)</option> <!-- Default option -->
+            <option value="price-descending">Sort items by price (descending)</option>
+          </select>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- END: Task 3 Solution -->
+</body>
+
+</html>

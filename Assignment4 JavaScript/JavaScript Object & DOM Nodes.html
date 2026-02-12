@@ -1,0 +1,173 @@
+
+<!-- Purpose
+
+This task demonstrates the use of JavaScript objects, arrays, and dynamic DOM manipulation to create and display a structured table of subjects. It also calculates and displays the total credit points of the subjects. The main goals are:
+
+Represent subject information as JavaScript objects.
+
+Dynamically create and populate a HTML table using DOM methods.
+
+Calculate aggregate values (total credits) from object data.
+
+Style the table and output for clear readability. -->
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>DPIT128: Assignment 4 (Task 6)</title>
+  <style>
+    /* BEGIN: Template CSS (DO NOT ALTER/REMOVE) ----------- */
+
+    body {
+      background-color: #ededed;
+      text-align: center;
+    }
+
+    input:focus,
+    select:focus {
+      box-shadow: 0px 0px 1px 1px #95b7ee;
+      outline: none;
+    }
+
+    /* END: Template CSS (DO NOT ALTER/REMOVE) ------------- */
+
+    /* INSERT INTERNAL CSS HERE */
+
+    /* Button styling */
+    .start-button {
+      width: 100px;
+      padding: 10px;
+      background-color: #ecf2f4;
+      cursor: pointer;
+      border: 1px dotted;
+      border-radius: 5px;
+    }
+    button:focus {
+      outline: 1px dotted blue; /* Dotted blue outline */
+      box-shadow: 0px 0px 1px 1px #95b7ee;
+    }
+
+    /* Container for table and results */
+    #table-container {
+      padding: 20px;
+      font-family: Calibri, sans-serif;
+      font-size: 18px;
+    }
+
+    /* Table styles */
+    table {
+      width: 700px;
+      border-collapse: collapse;
+      margin-top: 20px;
+      margin: 0 auto;
+    }
+
+    th,
+    td {
+      border: 1px solid #91adb7;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #abc7d1;
+    }
+
+    /* Alternating row colors */
+    tr:nth-child(even) {
+      background-color: #f5f8f9;
+    }
+
+    tr:nth-child(odd) {
+      background-color: #e3ecef;
+    }
+
+    /* Styling for total credit points */
+    h4 {
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+  <script>
+
+    // INSERT INTERNAL JAVASCRIPT HERE
+    /* Function to create and display a table dynamically */
+    function createTable() {
+      // Get the container where the table will be appended
+      let container = document.getElementById('table-container');
+      let table = document.createElement('table');
+      let row, cell, textNode;
+      // Array containing subject information
+      let subjects = [
+        { Subject: "Subject Code", Name: "Subject Name", Credit: "Credit Points", Hours: "Hours Per Week" },
+        { "Subject": "DPIT128", "Name": "Introduction to Web Technology", "Credit": 6, "Hours": 5 },
+        { "Subject": "DPIT127", "Name": "Networks and Communications", "Credit": 6, "Hours": 5 },
+        { "Subject": "DPIT114", "Name": "System Analysis", "Credit": 6, "Hours": 5 },
+        { "Subject": "DPIT113", "Name": "Problem Solving", "Credit": 6, "Hours": 6 },
+        { "Subject": "DPIT111", "Name": "Programming Fundamentals", "Credit": 6, "Hours": 5 }
+      ];
+      // Clear previous content
+      container.innerHTML = "";
+      // Loop through the subjects array to build rows for the table
+      for (let i = 0; i < subjects.length; i++) {
+        row = document.createElement('tr');
+        // Loop through the properties based on the defined order
+        for (let key in subjects[i]) {
+          cell = document.createElement(i === 0 ? 'th' : 'td');
+          textNode = document.createTextNode(subjects[i][key]);
+          cell.appendChild(textNode);
+          row.appendChild(cell);
+        }
+
+        table.appendChild(row);   // Append the row to the table
+      }
+
+      // Calculate total credits
+      let totalCredits = 0;
+      for (let i = 1; i < subjects.length; i++) {
+        totalCredits += Number(subjects[i].Credit);
+      }
+
+      // Create an element to display the total credits
+      let totalCreditsElement = document.createElement('h4');
+      totalCreditsElement.textContent = "Total Credit Points: " + totalCredits;
+
+      // Append the table and total credits to the container
+      container.appendChild(table);
+      container.appendChild(totalCreditsElement);
+    }
+
+  </script>
+</head>
+
+<body>
+  <h1>DPIT128: Assignment 4</h1>
+  <h2>Ihab AL-NASHEEI (8867197)</h2>
+  <h3>Date Due: 20/12/2024</h3>
+  <hr>
+  <p style="font-weight: bold;">
+    I have viewed the College&apos;s policy regarding Academic Integrity as provided at the following URL:<br>
+    <a href="https://www.uowcollege.edu.au/site-assets/uow-college-australia/documents/policies-and-procedures/16-02-2023-Academic-Integrity-and-Student-Conduct-Policy.pdf"
+      target="_blank">
+      https://www.uowcollege.edu.au/site-assets/uow-college-australia/documents/policies-and-procedures/16-02-2023-Academic-Integrity-and-Student-Conduct-Policy.pdf
+    </a>
+  </p>
+  <hr>
+  <h2>Task 6: JavaScript Object &amp; DOM Nodes</h2>
+
+  <!-- BEGIN: Task 6 Solution -->
+  <h3>Please click the following button to generate a table:</h3>
+  <div> <!-- Start Button -->
+    <button class="start-button" id="start" onclick="createTable()">Start</button>
+  </div>
+  <!-- Container for the table and total credits -->
+  <div id="table-container">
+  </div>
+
+  <p>&copy; Ihab AL-NASHEEI</p>
+</body>
+
+</html>

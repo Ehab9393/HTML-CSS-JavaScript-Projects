@@ -1,0 +1,135 @@
+<!-- Description:
+This XML file represents hotel comparison data for Wollongong, validated against an internal DTD. Each hotel includes name, star rating, number of reviews, and average score, ensuring structured and valid data.
+
+Key Features:
+
+Internal DTD Definition:
+
+<comparisons> must contain one or more <hotel> elements.
+
+Attributes for <comparisons>:
+
+dated (required) – date of the data.
+
+location (required) – hotel location.
+
+company (required) – data provider.
+
+url (required) – provider website.
+
+<hotel> element must contain: <name>, <stars>, <reviews>, <score>.
+
+Hotel Entries:
+
+Each <hotel> provides:
+
+<name> – hotel name.
+
+<stars> – star rating.
+
+<reviews> – number of customer reviews.
+
+<score> – average customer score.
+
+Validation & Structure:
+
+Internal DTD ensures the XML is valid and elements follow a consistent structure.
+
+Easy to parse and integrate into applications or analysis pipelines.
+
+Purpose:
+Demonstrates structured XML data with internal DTD validation for hotel comparisons, suitable for data consistency, parsing, and XML schema learning exercises.
+
+Technologies Used:
+
+XML 1.0
+
+Internal DTD
+
+UTF-8 encoding -->
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- XML declaration -->
+
+<!DOCTYPE comparisons [
+  <!-- DTD definition -->
+  
+  <!ELEMENT comparisons (hotel+)>
+  <!-- 'comparisons' contains one or more 'hotel' elements -->
+
+  <!ATTLIST comparisons
+    dated CDATA #REQUIRED
+    location CDATA #REQUIRED
+    company CDATA #REQUIRED
+    url CDATA #REQUIRED>
+  <!-- Attributes for 'comparisons': date, location, company, and URL -->
+
+  <!ELEMENT hotel (name, stars, reviews, score)>
+  <!-- 'hotel' has 'name', 'stars', 'reviews', and 'score' -->
+
+  <!ELEMENT name (#PCDATA)>
+  <!-- Hotel name -->
+
+  <!ELEMENT stars (#PCDATA)>
+  <!-- Star rating -->
+
+  <!ELEMENT reviews (#PCDATA)>
+  <!-- Number of reviews -->
+
+  <!ELEMENT score (#PCDATA)>
+  <!-- Average score -->
+
+]>
+<!-- End of DTD -->
+
+<comparisons dated="2024-10-20" location="Wollongong" company="Hotels Combined" url="https://www.hotelscombined.com.au">
+  <!-- Root 'comparisons' element -->
+
+  <hotel>
+    <name>Novotel Wollongong Northbeach</name>
+    <!-- Name -->
+    <stars>4</stars>
+    <!-- Stars -->
+    <reviews>3329</reviews>
+    <!-- Reviews -->
+    <score>8.2</score>
+    <!-- Score -->
+  </hotel>
+
+  <hotel>
+    <name>Sage Hotel Wollongong</name>
+    <stars>4</stars>
+    <reviews>3293</reviews>
+    <score>7.9</score>
+  </hotel>
+
+  <hotel>
+    <name>Adina Apartment Hotel Wollongong</name>
+    <stars>4</stars>
+    <reviews>1201</reviews>
+    <score>8.5</score>
+  </hotel>
+
+  <hotel>
+    <name>Quality Suites Pioneer Sands</name>
+    <stars>4</stars>
+    <reviews>611</reviews>
+    <score>8.3</score>
+  </hotel>
+
+  <hotel>
+    <name>Mantra Wollongong</name>
+    <stars>4</stars>
+    <reviews>1478</reviews>
+    <score>7.0</score>
+  </hotel>
+
+  <hotel>
+    <name>Boat Harbour Motel</name>
+    <stars>3</stars>
+    <reviews>3099</reviews>
+    <score>7.9</score>
+  </hotel>
+
+</comparisons>
+<!-- End of 'comparisons' -->

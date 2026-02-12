@@ -1,0 +1,105 @@
+<!-- Description:
+This XML file contains hotel comparison data for Wollongong collected by Hotels Combined on 20th October 2024. Each hotel entry includes key details such as name, star rating, number of reviews, and average score.
+
+Key Features:
+
+Root Element: <comparisons>
+
+Attributes:
+
+dated: Date of data collection.
+
+location: Location of the hotels.
+
+company: Organisation providing the data.
+
+url: Link to the company website.
+
+Hotel Entries: <hotel>
+
+Each <hotel> contains:
+
+<name>: Name of the hotel.
+
+<stars>: Star rating of the hotel.
+
+<reviews>: Total number of customer reviews.
+
+<score>: Average customer score.
+
+Structure & Consistency:
+
+All hotel entries follow the same structure for easy parsing.
+
+Includes comments explaining the purpose of elements and attributes.
+
+Purpose:
+This XML serves as structured data for comparing hotels based on ratings, reviews, and other key details. It can be used for data analysis, integration with web applications, or XML parsing exercises.
+
+Technologies Used:
+
+XML 1.0
+
+UTF-8 encoding -->
+
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Root XML declaration specifying version and encoding -->
+
+<comparisons dated="2024-10-20" location="Wollongong" company="Hotels Combined" url="https://www.hotelscombined.com.au">
+  <!-- Root element 'comparisons' contains attributes:
+       - 'dated' specifies the date of the data.
+       - 'location' specifies the location of the hotels compared.
+       - 'company' indicates the organisation conducting the comparison.
+       - 'url' provides the link to the company's website. -->
+
+  <hotel>
+    <!-- Each 'hotel' element represents details about a single hotel. -->
+    <name>Novotel Wollongong Northbeach</name>
+    <!-- 'name' specifies the name of the hotel. -->
+    <stars>4</stars>
+    <!-- 'stars' indicates the star rating of the hotel. -->
+    <reviews>3329</reviews>
+    <!-- 'reviews' shows the total number of customer reviews for the hotel. -->
+    <score>8.2</score>
+    <!-- 'score' represents the average customer score for the hotel. -->
+  </hotel>
+
+  <hotel>
+    <name>Sage Hotel Wollongong</name>
+    <stars>4</stars>
+    <reviews>3293</reviews>
+    <score>7.9</score>
+  </hotel>
+  <!-- Repeated structure for other hotels, following the same attributes. -->
+
+  <hotel>
+    <name>Adina Apartment Hotel Wollongong</name>
+    <stars>4</stars>
+    <reviews>1201</reviews>
+    <score>8.5</score>
+  </hotel>
+
+  <hotel>
+    <name>Quality Suites Pioneer Sands</name>
+    <stars>4</stars>
+    <reviews>611</reviews>
+    <score>8.3</score>
+  </hotel>
+
+  <hotel>
+    <name>Mantra Wollongong</name>
+    <stars>4</stars>
+    <reviews>1478</reviews>
+    <score>7.0</score>
+  </hotel>
+
+  <hotel>
+    <name>Boat Harbour Motel</name>
+    <stars>3</stars>
+    <!-- This hotel has a 3-star rating, unlike others with 4 stars. -->
+    <reviews>3099</reviews>
+    <score>7.9</score>
+  </hotel>
+
+</comparisons>
+<!-- Closing the 'comparisons' root element. -->

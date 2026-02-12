@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+
+<!-- Description:
+This HTML file creates a styled feedback form for users to submit their name, email, selected services, and comments. The form data is sent via POST to a PHP script for processing.
+
+Key Features:
+
+Feedback Form:
+
+Text input for full name.
+
+Email input for email address.
+
+Multi-select dropdown for choosing services (Consulting, Design, Implementation, Support).
+
+Textarea for comments.
+
+Submit and Reset buttons to send or clear form data.
+
+Styling and Layout:
+
+Central container with dotted borders, shadow, and rounded corners (.container and .rounded).
+
+Background color applied to the container.
+
+Form logo included with spacing via .img-spacing.
+
+Inputs, textarea, and dropdowns have consistent font, padding, margins, full width, and rounded corners.
+
+Accessibility and Template:
+
+Labels properly linked to inputs and textarea for accessibility.
+
+Clean, centered page layout with a consistent background.
+
+Includes a link to the College Academic Integrity policy.
+
+Technologies Used:
+
+HTML5
+
+CSS (internal styling)
+
+Form submission to PHP (POST method)
+
+Purpose:
+Demonstrates HTML form creation with multiple input types, styling, accessibility, and integration with a server-side script for feedback processing. -->
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>DPIT128: Assignment 2 (Task 4)</title>
+    <style>
+        /* BEGIN: Template CSS (DO NOT ALTER/REMOVE) ----------- */
+
+        .container {
+            border: 1px dotted #404040; /* Adds a dotted border around the container */
+            box-shadow: 5px 5px 5px #808080; /* Adds shadow for a slight 3D effect */
+            margin-bottom: 30px; /* Spacing below the container */
+            margin-left: auto;
+            margin-right: auto; /* Centers the container */
+            text-align: left; /* Aligns content inside the container to the left */
+            width: 665px; /* Fixed width for the container */
+        }
+
+        .field-label {
+            float: left; /* Floats label to the left */
+            line-height: 27px; /* Adjusts vertical spacing */
+            width: 110px; /* Fixed width for labels */
+        }
+
+        body {
+            background-color: #ededed; /* Light grey background for the body */
+            text-align: center; /* Centers the text content */
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            box-shadow: 0px 0px 1px 1px #99c65c; /* Highlights fields when focused */
+            outline: none; /* Removes default outline */
+        }
+
+        input[type="reset"],
+        input[type="submit"],
+        label {
+            height: 25px; /* Sets fixed height for buttons and labels */
+            width: 60px; /* Sets fixed width for buttons */
+        }
+
+        input[type="reset"],
+        input[type="submit"],
+        select {
+            border: 1px dotted #404040; /* Adds dotted border to buttons and dropdown */
+        }
+
+        input[type="reset"]:hover,
+        input[type="submit"]:hover,
+        label:hover,
+        select:hover {
+            cursor: pointer; /* Changes the pointer style on hover */
+        }
+
+        /* END: Template CSS (DO NOT ALTER/REMOVE) ------------- */
+
+        /* INTERNAL CSS - Consistent Styling */
+
+        /* Styling for general div elements */
+        div {
+            font-family: Arial, Helvetica, sans-serif; /* Sets font style */
+            font-size: 14px; /* Sets font size */
+            margin-bottom: 10px; /* Adds space below div elements */
+        }
+
+        /* Adds margin to form sections for spacing */
+        .spacing {
+            margin: 20px;
+        }
+
+        /* Styling for the feedback form image */
+        .img-spacing {
+            margin: 20px; /* Adds margin around the image */
+            max-width: 100%; /* Ensures responsiveness */
+        }
+
+        /* Styling for input fields, dropdowns, and textarea */
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            background-color: #fffff9; /* Light background color */
+            padding: 5px; /* Adds padding inside fields */
+            border: 1px dotted #404040; /* Adds a dotted border */
+            font-family: Arial, Helvetica, sans-serif; /* Consistent font style */
+            font-size: 13px; /* Slightly smaller font size */
+            margin: 5px; /* Adds space between elements */
+            width: 100%; /* Ensures full width inside container */
+            box-sizing: border-box; /* Includes padding in width calculation */
+        }
+        .rounded{
+            border-radius: 5px;
+        }
+        
+    </style>
+</head>
+
+<body>
+    <h1>DPIT128: Assignment 2</h1>
+    <h2>Ihab AL-NASHEEI (8867197)</h2>
+    <h3>Date Due: 22/11/2024</h3>
+    <hr>
+    <p style="font-weight: bold;">
+        I have viewed the College&apos;s policy regarding Academic Integrity as provided at the following URL:<br>
+        <a href="https://www.uowcollege.edu.au/site-assets/uow-college-australia/documents/policies-and-procedures/16-02-2023-Academic-Integrity-and-Student-Conduct-Policy.pdf"
+            target="_blank">
+            https://www.uowcollege.edu.au/site-assets/uow-college-australia/documents/policies-and-procedures/16-02-2023-Academic-Integrity-and-Student-Conduct-Policy.pdf
+        </a>
+    </p>
+    <hr>
+    <h2>Task 4</h2>
+
+    <!-- BEGIN: Task 4 Solution -->
+
+    <!-- Main container for the feedback form -->
+    <div style="background-color: #f9fff9;" class="container rounded">
+        <!-- Feedback form logo -->
+        <img src="https://mywebspace.net.au/UOWC128/assignment_2/images/task_4.png" alt="Feedback Form Logo"
+            style="width: 95%;" class="img-spacing">
+
+        <!-- Form container -->
+        <div class="spacing">
+            <form action="https://mywebspace.net.au/UOWC128/assignment_2/php/task_4.php" method="POST" target="_blank">
+                <!-- Full Name -->
+                <div>
+                    <label for="full-name">Full Name:</label> <!-- Label for the full name input -->
+                    <input type="text" id="full-name" name="full-name" placeholder="Enter your Full Name" class="rounded">
+                </div>
+
+                <!-- Email Address -->
+                <div>
+                    <label for="email-address">Email Address:</label> <!-- Label for the email input -->
+                    <input type="email" id="email-address" name="email-address" placeholder="Enter your Email" class="rounded">
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <label for="services">Select services:</label> <!-- Label for the dropdown -->
+                    <select id="services" name="services[]" multiple  class="rounded">
+                        <option value="consulting">Consulting</option> <!-- Option for Consulting -->
+                        <option value="design">Design</option> <!-- Option for Design -->
+                        <option value="implementation">Implementation</option> <!-- Option for Implementation -->
+                        <option value="support">Support</option> <!-- Option for Support -->
+                    </select>
+                </div>
+
+                <!-- Comments -->
+                <div>
+                    <label for="comments">Comments:</label> <!-- Label for the comments textarea -->
+                    <textarea id="comments" name="comments" rows="4" placeholder="Enter your comments here" class="rounded"></textarea>
+                </div>
+
+                <!-- Submit and Reset Buttons -->
+                <div style="text-align: center;">
+                    <input type="submit" value="Submit" class="rounded"> &nbsp; &nbsp; <!-- Submit button -->
+                    <input type="reset" value="Reset" class="rounded"> <!-- Reset button -->
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- END: Task 4 Solution -->
+</body>
+
+</html>

@@ -1,0 +1,118 @@
+<!-- Description:
+This HTML file demonstrates DOM events and JavaScript event handlers. Users interact with images to trigger different actions:
+
+Key Features:
+
+Images with Event Listeners:
+
+HTML5 Logo → ondblclick triggers showAlert(), prompting the user for a name and showing an alert.
+
+CSS3 Logo → onmouseover triggers mouseMove(), updating text and styling dynamically.
+
+JavaScript Logo → onwheel triggers mouseWheel(), updating the input field’s value.
+
+Dynamic Feedback:
+
+<h3> element text changes on mouseover.
+
+<input> placeholder or value changes on wheel events.
+
+Styling:
+
+Rounded images with dotted borders.
+
+Input box centered with red italic placeholder text.
+
+Purpose:
+Demonstrates basic event handling in JavaScript with user interaction feedback. -->
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>DPIT128: Assignment 4 (Task 1)</title>
+  <style>
+    /* BEGIN: Template CSS (DO NOT ALTER/REMOVE) ----------- */
+
+    body {
+      background-color: #ededed;
+      text-align: center;
+    }
+
+    input:focus,
+    select:focus {
+      box-shadow: 0px 0px 1px 1px #95b7ee;
+      outline: none;
+    }
+
+    /* END: Template CSS (DO NOT ALTER/REMOVE) ------------- */
+
+    /* INSERT INTERNAL CSS HERE */
+    img {
+      width: 110px;
+      border-radius: 5px 15px;
+      border: 1px dotted #808080;
+      margin: 10px;
+    }
+
+    input[placeholder] {
+      text-align: center;
+      width: 500px;
+      color: #ff0000;
+      font-family: Arial, Helvetica, sans-serif;
+      font-style: italic;
+    }
+  </style>
+  <script>
+
+    // INSERT INTERNAL JAVASCRIPT HERE
+
+    function showAlert() {
+      const userInput = prompt("Please enter your name:");
+      if (userInput) {
+        alert(`You have performed a "dblclick" event, ${userInput}`);
+      }
+    }
+    function mouseMove() {
+      document.getElementById("image-text").textContent = 'You have performed a "mouseover" event!'
+      document.getElementById("image-text").style.color="#009900";
+      document.getElementById("image-text").style.textShadow ="3px 3px 3px #a6a6a6";
+      document.getElementById("image-text").style.type ="courier";
+    }
+    function mouseWheel() {
+      const inputElement = document.querySelector("input[placeholder]");
+      inputElement.value = 'You have performed a "wheel" event!';
+    }
+  </script>
+</head>
+
+<body>
+  <h1>DPIT128: Assignment 4</h1>
+  <h2>Ihab AL-NASHEEI (8867197)</h2>
+  <h3>Date Due: 20/12/2024</h3>
+  <hr>
+  <p style="font-weight: bold;">
+    I have viewed the College&apos;s policy regarding Academic Integrity as provided at the following URL:<br>
+    <a href="https://www.uowcollege.edu.au/site-assets/uow-college-australia/documents/policies-and-procedures/16-02-2023-Academic-Integrity-and-Student-Conduct-Policy.pdf"
+      target="_blank">
+      https://www.uowcollege.edu.au/site-assets/uow-college-australia/documents/policies-and-procedures/16-02-2023-Academic-Integrity-and-Student-Conduct-Policy.pdf
+    </a>
+  </p>
+  <hr>
+  <h2>Task 1: DOM Events &amp; JavaScript Handlers</h2>
+
+  <!-- BEGIN: Task 1 Solution -->
+  <img src="https://mywebspace.net.au/UOWC128/assignment_4/images/html_5.png" alt="HTML5 logo" ondblclick="showAlert()">
+  <img src="https://mywebspace.net.au/UOWC128/assignment_4/images/css_3.png" alt="CSS logo" onmouseover="mouseMove()">
+  <img src="https://mywebspace.net.au/UOWC128/assignment_4/images/java_script.png" alt="JavaScript logo"
+    onwheel="mouseWheel()">
+
+  <h3 id="image-text">Place your mouse over the second image to change this text!</h3>
+  <input type="text" id="input-text" placeholder="Scroll over the third image to change this text!">
+  <!-- END: Task 1 Solution -->
+
+</body>
+
+</html>

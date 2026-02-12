@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE comparisons [
+<!-- Root element defines a list of hotels -->
+<!ELEMENT comparisons (hotel*)>
+
+<!-- Defines the structure of each hotel entry -->
+<!ELEMENT hotel (name, stars, reviews, score)>
+
+<!-- Defines the elements within a hotel entry -->
+<!ELEMENT name (#PCDATA)>   <!-- Name of the hotel -->
+<!ELEMENT stars (#PCDATA)>  <!-- Star rating of the hotel (1 to 5) -->
+<!ELEMENT reviews (#PCDATA)>  <!-- Number of reviews -->
+<!ELEMENT score (#PCDATA)>    <!-- Overall score -->
+
+<!-- Attributes for the root element -->
+<!ATTLIST comparisons
+          dated CDATA #REQUIRED
+          location CDATA #REQUIRED
+          company CDATA #REQUIRED
+          url CDATA #REQUIRED>
+
+]>
+
+<comparisons dated="2024-10-20" location="Wollongong" company="Hotels Combined" url="https://www.hotelscombined.com.au">
+
+
+  <!-- Hotel entries -->
+  <hotel>
+    <name>Novotel Wollongong Northbeach</name>
+    <stars>4</stars>
+    <reviews>3329</reviews>
+    <score>8.2</score>
+  </hotel>
+  <hotel>
+    <name>Sage Hotel Wollongong</name>
+    <stars>4</stars>
+    <reviews>3293</reviews>
+    <score>7.9</score>
+  </hotel>
+  <hotel>
+    <name>Adina Apartment Hotel Wollongong</name>
+    <stars>4</stars>
+    <reviews>1201</reviews>
+    <score>8.5</score>
+  </hotel>
+  <hotel>
+    <name>Quality Suites Pioneer Sands</name>
+    <stars>4</stars>
+    <reviews>611</reviews>
+    <score>8.3</score>
+  </hotel>
+  <hotel>
+    <name>Mantra Wollongong</name>
+    <stars>4</stars>
+    <reviews>1478</reviews>
+    <score>7.0</score>
+  </hotel>
+  <hotel>
+    <name>Boat Harbour Motel</name>
+    <stars>3</stars>
+    <reviews>3099</reviews>
+    <score>9</score>
+  </hotel>
+  <hotel>
+    <name>Solomon Inn Wollongong</name>
+    <stars>3</stars>
+    <reviews>1464</reviews>
+    <score>7.1</score>
+  </hotel>
+  <hotel>
+    <name>Best Western City Sands</name>
+    <stars>4</stars>
+    <reviews>1655</reviews>
+    <score>8.2</score>
+  </hotel>
+  <hotel>
+    <name>Flinders Motel</name>
+    <stars>3</stars>
+    <reviews>697</reviews>
+    <score>6.9</score>
+  </hotel>
+  <hotel>
+    <name>Beach Park Motel</name>
+    <stars>2</stars>
+    <reviews>119</reviews>
+    <score>5.4</score>
+  </hotel>
+</comparisons>

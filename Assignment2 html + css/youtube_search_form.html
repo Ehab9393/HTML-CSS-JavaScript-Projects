@@ -1,0 +1,158 @@
+<!-- Description:
+This HTML file creates a styled form for searching YouTube. Users can enter search terms and submit the form to open YouTube search results in a new tab.
+
+Key Features:
+
+YouTube Search Form:
+
+Text input for search terms with placeholder and autofocus.
+
+Submit button opens YouTube search results in a new tab.
+
+Reset button clears the input field.
+
+Styling and Layout:
+
+Central container with dotted borders, shadows, and rounded corners.
+
+YouTube logo with spacing above the form.
+
+Inputs and buttons are styled with padding, fonts, rounded corners, and hover effects.
+
+Accessibility and Template:
+
+Labels linked to input fields for improved accessibility.
+
+Page background and container layout maintain a clean, consistent appearance.
+
+Includes a reference link to the College Academic Integrity policy. -->
+
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>DPIT128: Assignment 2 (Task 1)</title>
+    <style>
+
+      /* BEGIN: Template CSS (DO NOT ALTER/REMOVE) ----------- */
+
+      .container {
+        border: 1px dotted #404040;
+        box-shadow: 5px 5px 5px #808080;
+        margin-bottom: 30px;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: left;
+        width: 665px;
+      }
+
+      .field-label {
+        float: left;
+        line-height: 27px;
+        width: 110px;
+      }
+
+      body {
+        background-color: #ededed;
+        text-align: center;
+      }
+
+      input:focus, select:focus, textarea:focus {
+        box-shadow: 0px 0px 1px 1px #99c65c;
+        outline: none;
+      }
+
+      input[type="reset"], input[type="submit"], label {
+        height: 25px;
+        width: 60px;
+      }
+
+      input[type="reset"], input[type="submit"], select {
+        border: 1px dotted #404040;
+      }
+
+      input[type="reset"]:hover, input[type="submit"]:hover, label:hover, select:hover {
+        cursor: pointer;
+      }
+
+      /* END: Template CSS (DO NOT ALTER/REMOVE) ------------- */
+
+      /* INSERT INTERNAL CSS HERE */
+       /* General styles for all div elements */
+      div {
+          font-family: Arial, Helvetica, sans-serif; /* Font family for consistency */
+          font-size: 14px; /* Default font size */
+      }
+
+      /* Spacing for elements with the class "spacing" */
+      .spacing {
+          margin: 20px; /* Adds space around the element */
+      }
+
+      /* Spacing for images with the class "img-spacing" */
+      .img-spacing {
+          margin: 20px; /* Adds space around the image */
+      }
+
+      /* Styling for input elements of type text, submit, and reset */
+      input[type="text"]{
+          background-color: #fffff9; /* Light background color */
+          padding: 5px; /* Padding inside the input elements */
+          border: 1px dotted #404040; /* Dotted border for visual appeal */
+          
+      }
+
+      /* General styling for all input elements */
+      input {
+          font-family: Arial, Helvetica, sans-serif; /* Consistent font */
+          font-size: 13px; /* Slightly smaller font for input fields */
+          margin: 5px; /* Space around input elements */
+      }
+
+      /* Class to round the corners of elements */
+      .rounded {
+          border-radius: 5px; /* Adds rounded corners */
+      }
+    </style>
+  </head>
+  <body>
+    <h1>DPIT128: Assignment 2</h1>
+    <h2>Ihab AL-NASHEEI (8867197)</h2>
+    <h3>Date Due: 22/11/2024</h3>
+    <hr>
+    <p style="font-weight: bold;">
+      I have viewed the College&apos;s policy regarding Academic Integrity as provided at the following URL:<br>
+      <a href="https://www.uowcollege.edu.au/site-assets/uow-college-australia/documents/policies-and-procedures/16-02-2023-Academic-Integrity-and-Student-Conduct-Policy.pdf" target="_blank">
+        https://www.uowcollege.edu.au/site-assets/uow-college-australia/documents/policies-and-procedures/16-02-2023-Academic-Integrity-and-Student-Conduct-Policy.pdf
+      </a>
+    </p>
+    <hr>
+    <h2>Task 1</h2>
+
+    <!-- BEGIN: Task 1 Solution -->
+
+    <!-- Main container with a white background color -->
+    <div style="background-color: #ffffff;" class="container rounded">
+      <!-- Form to search on YouTube, opens in a new tab -->
+      <form action="https://www.youtube.com/results" method="GET" target="_blank">
+          <!-- Section containing the YouTube logo -->
+              <img src="https://mywebspace.net.au/UOWC128/assignment_2/images/task_1.png" alt="YouTube logo"
+                  style="width: 30%;" class="img-spacing" >
+          <!-- Section for input fields -->
+          <div class="spacing">
+              <!-- Label for the search input field -->
+              <label for="search-terms">Search Terms: &nbsp;</label>
+              <!-- Text input field for search terms -->
+              <input type="text" id="search-terms" name="search_query" placeholder="Please enter search terms here..."
+                  autofocus style="width: 350px;" class="rounded">
+              <!-- Submit button -->
+              <input type="submit" value=" Submit " class="rounded">
+              <!-- Reset button to clear input fields -->
+              <input type="reset" value=" Reset " class="rounded">
+          </div>
+      </form>
+    </div>
+    <!-- END: Task 1 Solution -->
+  </body>
+</html>

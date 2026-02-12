@@ -1,0 +1,238 @@
+<!-- Description:
+This file implements a simple random number game using JavaScript, HTML, and CSS. The game allows the user to input a number and checks if it matches any of three randomly generated numbers.
+
+Key Features
+
+Random Number Generation:
+
+Generates 3 unique numbers between 1 and 10.
+
+Ensures no duplicates using a while loop and numbers.includes().
+
+User Input Validation:
+
+Validates that the input is a number between 1 and 10.
+
+If invalid, the status image changes to an error state.
+
+Game Logic:
+
+If the user's number matches any of the random numbers:
+
+Displays a win image.
+
+Plays an applause audio.
+
+Otherwise, displays a loss image.
+
+Dynamic UI Updates:
+
+Random numbers are displayed in readonly input fields (random1, random2, random3).
+
+Status updates via changing the src of the main image (image-update).
+
+Styling:
+
+Random numbers have bold, large font in a dotted bordered box with shadows.
+
+User input and buttons are styled for clarity and accessibility.
+
+Images change dynamically depending on game status.
+
+Audio Feedback:
+
+Uses new Audio(...).play() to provide sound feedback for wins.
+
+How It Works
+
+User enters a number between 1–10.
+
+Clicks the Start button.
+
+startGame() validates the input:
+
+Invalid input → shows error image.
+
+Generates 3 random numbers and updates the input fields.
+
+Checks for a match:
+
+Match → win image + sound.
+
+No match → loss image. -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>DPIT128: Assignment 4 (Task 3)</title>
+  <style>
+    /* BEGIN: Template CSS (DO NOT ALTER/REMOVE) ----------- */
+
+    body {
+      background-color: #ededed;
+      text-align: center;
+    }
+
+    input:focus,
+    select:focus {
+      box-shadow: 0px 0px 1px 1px #95b7ee;
+      outline: none;
+    }
+
+    /* END: Template CSS (DO NOT ALTER/REMOVE) ------------- */
+
+    /* INSERT INTERNAL CSS HERE */
+    .random-number {
+      width: 110px;
+      height: 80px;
+      font-size: 50px;
+      border: 1px dotted #ffa500;
+      color: #ffa500;
+      background-color: #fff9ef;
+      font-weight: bold;
+      text-align: center;
+      border-radius: 25px;
+      margin: 20px;
+      box-shadow: 0px 0px 1px 1px #ffa500;
+    }
+    .random-number::placeholder{
+      font-size: 50px;
+      color: #ffa500;
+      font-weight: bold;
+    }
+
+    .label-design {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 23px;
+      white-space: pre-line;
+      margin: 10px;
+      cursor: pointer;
+    }
+
+    .input-design {
+      width: 150px;
+      height: 80px;
+      font-size: 50px;
+      border: 1px dotted #0080ff;
+      background-color: #ecf2f4;
+      color: #0080ff;
+      text-align: center;
+      font-weight: bold;
+      border-radius: 5px;
+      margin: 10px;
+    }
+
+    button {
+      width: 100px;
+      padding: 10px;
+      border: 1px dotted #008000;
+      background-color: #ecf4f2;
+      color: #008000;
+      border-radius: 5px;
+      margin: 10px;
+      cursor: pointer;
+    }
+  </style>
+  <script>
+
+    // INSERT INTERNAL JAVASCRIPT HERE
+
+    function validateInput(input) {
+      const imageElement = document.getElementById("image-update");
+      if (isNaN(input) || input === "") {
+        imageElement.src = "https://mywebspace.net.au/UOWC128/assignment_4/images/error_state.png";
+        return false;
+      } else if (input < 1 || input > 10) {
+
+        imageElement.src = "https://mywebspace.net.au/UOWC128/assignment_4/images/error_state.png";
+        return false;
+      }
+      return true;
+    }
+    function generateRandomNumbers() {
+      const minNum = 1;
+      const maxNum = 10;
+      const numbers = [];
+      while (numbers.length < 3) {
+        const randomNumber = Math.floor(Math.random() * (maxNum - minNum + 1) + minNum)
+        if (!numbers.includes(randomNumber)) {
+          numbers.push(randomNumber);
+        }
+      }
+      return numbers;
+    }
+
+    function updateStatusWin() {
+      const imageElement = document.getElementById("image-update");
+      imageElement.src = "https://mywebspace.net.au/UOWC128/assignment_4/images/win_state.png";
+      new Audio("https://mywebspace.net.au/UOWC128/assignment_4/audio/applause.mp3").play();
+    }
+    function updateStatusLose() {
+      const imageElement = document.getElementById("image-update");
+      imageElement.src = "https://mywebspace.net.au/UOWC128/assignment_4/images/loss_state.png";
+    }
+    function startGame() {
+      const userInput = parseInt(document.getElementById("user-input").value);
+      if (!validateInput(userInput)) return;
+
+      var randomNumbers = generateRandomNumbers();
+      document.getElementById("random1").value = randomNumbers[0];
+      document.getElementById("random2").value = randomNumbers[1];
+      document.getElementById("random3").value = randomNumbers[2];
+
+      if (randomNumbers.includes(userInput)) {
+        updateStatusWin();
+      } else {
+        updateStatusLose();
+      }
+    }
+
+
+  </script>
+</head>
+
+<body>
+  <h1>DPIT128: Assignment 4</h1>
+  <h2>Ihab AL-NASHEEI (8867197)</h2>
+  <h3>Date Due: 20/12/2024</h3>
+  <hr>
+  <p style="font-weight: bold;">
+    I have viewed the College&apos;s policy regarding Academic Integrity as provided at the following URL:<br>
+    <a href="https://www.uowcollege.edu.au/site-assets/uow-college-australia/documents/policies-and-procedures/16-02-2023-Academic-Integrity-and-Student-Conduct-Policy.pdf"
+      target="_blank">
+      https://www.uowcollege.edu.au/site-assets/uow-college-australia/documents/policies-and-procedures/16-02-2023-Academic-Integrity-and-Student-Conduct-Policy.pdf
+    </a>
+  </p>
+  <hr>
+  <h2>Task 3: Randomisation &amp; Repetition</h2>
+
+  <!-- BEGIN: Task 3 Solution -->
+
+  <div>
+    <img src="https://mywebspace.net.au/UOWC128/assignment_4/images/initial_state.png" alt="welcome and good luck"
+      id="image-update">
+    <div>
+      <input type="text" class="random-number" id="random1" placeholder="?" readonly>
+      <input type="text" class="random-number" id="random2" placeholder="?" readonly>
+      <input type="text" class="random-number" id="random3" placeholder="?" readonly>
+    </div>
+    <div>
+      <label for="user-input" class="label-design">Enter a number between 1 to 10 (inclusive)
+        and then click the "Start" button to begin!</label>
+
+    </div>
+    <div>
+      <input type="text" class="input-design" id="user-input" autofocus>
+    </div>
+    <div>
+      <button onclick="startGame()">Start</button>
+    </div>
+  </div>
+
+  <!-- END: Task 3 Solution -->
+</body>
+
+</html>
