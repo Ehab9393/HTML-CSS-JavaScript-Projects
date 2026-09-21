@@ -157,8 +157,8 @@ On subsequent visits, loadPreferences() reads the stored values and restores the
       }
       // Load border style
       if (localStorage.border) {
-        const defaultBorder = document.querySelector('input[name="border-style"]:checked').value;
-        output.style.border = `1px ${defaultBorder} #a8a8a8`;
+        output.style.border = `1px ${localStorage.border} #a8a8a8`;
+        document.querySelector(`input[name="border-style"][value="${localStorage.border}"]`).checked = true;
       }
       else {
         output.style.border = `1px dotted #a8a8a8`;    // Default border style
